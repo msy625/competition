@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>校园竞赛时间轴</title>
+<style>
+:root{color-scheme:light;--ink:#16332d;--muted:#536961;--green:#216348;--line:#d9e4db;--paper:#f6f8f2}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.65 system-ui,"Microsoft YaHei",sans-serif}
+header{background:#123e32;color:white;padding:48px 0 54px;border-bottom:5px solid #b8d565}
+.wrap{width:min(1120px,calc(100% - 36px));margin:auto}.brand{display:flex;align-items:center;gap:10px;color:#d1e7cb;font-weight:650;letter-spacing:.12em}.brand:before{content:"";width:11px;height:11px;border:3px solid #b8d565;border-radius:50%}
+h1{margin:10px 0 6px;font-size:clamp(34px,6vw,58px);line-height:1.2;letter-spacing:-.045em}header p{color:#dbebdf;margin:0;max-width:610px}
+main{padding:24px 0 52px}.panel{background:white;border:1px solid var(--line);border-radius:18px;padding:17px;box-shadow:0 8px 25px #123e3209}
+.controls{display:flex;gap:12px;flex-wrap:wrap;align-items:center}.modes{display:flex;background:#edf2eb;border-radius:10px;padding:4px;gap:3px}
+button,input,select{font:inherit;color:inherit}button,select{cursor:pointer}button{border:0;background:transparent;border-radius:8px;padding:7px 12px;white-space:nowrap}button[aria-pressed=true]{background:var(--green);color:white}button:hover:not([aria-pressed=true]){background:#e9f1e7}
+input,select{min-width:0;border:1px solid var(--line);background:white;border-radius:9px;padding:9px 12px}input{flex:1;min-width:185px}select{max-width:100%}:focus-visible{outline:3px solid #70984e;outline-offset:3px}
+.months{display:flex;gap:4px;flex-wrap:wrap;border-top:1px solid #e8eee6;margin-top:14px;padding-top:12px}.months button{padding:5px 9px}.note,#count{color:var(--muted);font-size:13px}.note{margin:10px 0 0}
+#count{margin:20px 0 14px}.month{display:grid;grid-template-columns:107px minmax(0,1fr);gap:18px}.month h2{margin:8px 0;font-size:24px;line-height:1.25}.month h2 small{display:block;font-size:13px;color:var(--muted);font-weight:500;margin-top:5px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;border-left:2px solid var(--line);padding:0 0 23px 19px;position:relative}.cards:before{content:"";position:absolute;left:-7px;top:13px;width:12px;height:12px;background:var(--green);border-radius:50%;box-shadow:0 0 0 4px var(--paper)}
+article{background:white;border:1px solid var(--line);border-radius:12px;padding:15px;min-width:0;overflow-wrap:anywhere}h3{font-size:17px;line-height:1.45;margin:7px 0}.tag{display:inline-block;border-radius:6px;padding:1px 7px;background:#e8f0df;color:#315838;font-size:12px;font-weight:650}.timing{margin:0;color:var(--green);font-size:13px}details{margin-top:10px;border-top:1px solid #eef1ea;padding-top:8px;color:var(--muted);font-size:13px}summary{cursor:pointer;font-weight:650}dl{margin:8px 0}dt{font-weight:650;color:var(--ink)}dd{margin:0 0 6px}a{color:var(--green);text-underline-offset:3px}.empty{padding:24px;background:white;border:1px solid var(--line);border-radius:12px}
+@media(max-width:720px){header{padding:32px 0 34px}.cards{grid-template-columns:1fr}.month{grid-template-columns:70px minmax(0,1fr);gap:8px}.month h2{font-size:19px}.controls{gap:8px}.modes{width:100%}.modes button{flex:1}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="brand">校园竞赛指南</div><h1>校园竞赛时间轴</h1><p>按月查找报名窗口、校选和比赛安排。具体时间与加分认定以学校和赛事官方通知为准。</p></div></header>
+<main class="wrap">
+<section class="panel" aria-label="时间轴筛选">
+<div class="controls">
+<div class="modes" role="group" aria-label="时间轴视图"><button data-mode="0" aria-pressed="true">报名时间</button><button data-mode="1" aria-pressed="false">比赛时间</button></div>
+<input id="search" type="search" aria-label="搜索赛事名称" placeholder="搜索赛事名称，如 蓝桥杯">
+<select id="category" aria-label="赛事类别"><option value="">全部类别</option></select>
+</div>
+<div class="months" id="months" role="group" aria-label="按月份筛选"></div>
+<p class="note">月份来自 Excel 的参考安排。每条记录只显示在该视图最早的参考月份，未明确月份的事项可在「月份未明确」查看。</p>
+</section>
+<p id="count" role="status"></p>
+<div id="timeline"></div>
+</main>
+<script id="source" type="application/json">[{"name": "“挑战杯”全国大学生课外学术科技作品竞赛（大挑）", "category": "Ⅰ类", "times": ["1–4月左右（单数年，各校不同）", "新疆赛区约6月，国赛约10–11月（单数年）"], "months": [[1, 2, 3, 4], [6, 10, 11]], "school": "有", "url": "https://old.tiaozhanbei.net/article/15807/", "requirements": "关注团委及所在学院的校选通知。"}, {"name": "全国大学生电子设计竞赛", "category": "Ⅰ类", "times": ["春季关注学校报名（单数年）", "全国统一比赛约7–8月（单数年）"], "months": [[-1], [7, 8]], "school": "待确认", "url": "https://www.nuedc-training.com.cn/index/news/details/new_id/330", "requirements": "三人组队，由学校统一向赛区报名。"}, {"name": "全国大学生计算机系统能力大赛·CPU设计赛（龙芯杯）", "category": "Ⅰ类", "times": ["3月 报名启动", "8月 全国决赛"], "months": [[3], [8]], "school": "待确认", "url": "https://www.nscscc.com/?p=807", "requirements": "按赛事官网通知报名。"}, {"name": "“挑战杯”中国大学生创业计划竞赛（小挑）", "category": "Ⅰ类", "times": ["4月左右（双数年，按学院通知）", "新大校赛约4月，国赛约10–11月（双数年）"], "months": [[4], [4, 10, 11]], "school": "有", "url": "https://cy.xju.edu.cn/Web/Home/Detail?cJbC0iRfHduHF2MrWR7FQGBN3poL3XZb8BiJ8Wno_h0=.shtml", "requirements": "向第一作者所在学院交材料。各学院自行确定学生截止时间。"}, {"name": "中国大学生计算机设计大赛·人工智能、大数据、物联网、软件开发、移动游戏开发", "category": "Ⅰ类", "times": ["4月 新大校赛报名", "3–5月 校赛、省赛，7–8月 全国分赛区决赛"], "months": [[4], [3, 4, 5, 7, 8]], "school": "有", "url": "https://jsjds.blcu.edu.cn/info/1041/2274.htm", "requirements": "本科生按新疆大学校赛通知组队并提交作品。"}, {"name": "全国大学生嵌入式芯片与系统设计竞赛·芯片应用赛道", "category": "Ⅰ类", "times": ["约4月截止", "约7月分赛区评审，8月国赛"], "months": [[4], [7, 8]], "school": "待确认", "url": "https://www.socchina.net/home", "requirements": "按赛事官网通知报名。"}, {"name": "中国国际大学生创新大赛", "category": "Ⅰ类", "times": ["5–9月 全国报名（历届窗口变化较大）", "4–10月 校赛、省赛（各地自行安排），10–11月 全国总决赛"], "months": [[5, 6, 7, 8, 9], [4, 5, 6, 7, 8, 9, 10, 11]], "school": "有", "url": "https://jxxy.xju.edu.cn/info/1077/4208.htm", "requirements": "按所在学院通知报名，由学校选拔推荐。"}, {"name": "全国大学生信息安全竞赛·作品赛", "category": "Ⅰ类", "times": ["5–7月 报名和交件", "8月 全国决赛"], "months": [[5, 6, 7], [8]], "school": "待确认", "url": "https://jiaowu.nwpu.edu.cn/info/1164/28808.htm", "requirements": "按赛事官网通知报名。"}, {"name": "全国大学生机器人大赛 ROBOCON", "category": "Ⅰ类", "times": ["6月左右关注报名指南", "7月 国内选拔赛"], "months": [[6], [7]], "school": "待确认", "url": "https://robocon.org.cn/h-col-104.html", "requirements": "由指导教师或校队组织报名。"}, {"name": "华为 ICT 大赛·创新赛／编程赛／精英赛", "category": "Ⅰ类", "times": ["8–11月 报名", "初赛约12月，中国决赛约次年3–4月（按赛道）"], "months": [[8, 9, 10, 11], [12, 15, 16]], "school": "待确认", "url": "https://e-file.huawei.com/marketingcloud/pep/asset/20000001/Material/d669576d54064e609b5b87924aa24be2/M3T1A669N1301556209789747400/%E5%8D%8E%E4%B8%BAICT%E5%A4%A7%E8%B5%9B%E6%89%8B%E5%86%8C2026-2027.pdf", "requirements": "按赛事官网通知报名。"}, {"name": "华为 ICT 大赛·挑战赛／实践赛", "category": "Ⅰ类", "times": ["8–10月 报名", "实践赛省级环节约11–12月，挑战赛初赛约次年2月，中国决赛约次年3–4月"], "months": [[8, 9, 10], [11, 12, 14, 15, 16]], "school": "待确认", "url": "https://e-file.huawei.com/marketingcloud/pep/asset/20000001/Material/d669576d54064e609b5b87924aa24be2/M3T1A669N1301556209789747400/%E5%8D%8E%E4%B8%BAICT%E5%A4%A7%E8%B5%9B%E6%89%8B%E5%86%8C2026-2027.pdf", "requirements": "按赛事官网通知报名。"}, {"name": "CCF CCSP", "category": "Ⅰ类", "times": ["9–10月 报名", "10月 全国比赛"], "months": [[9, 10], [10]], "school": "待确认", "url": "https://ccsp.ccf.org.cn/ccsp/Bulletin/2026-09-09/931089.shtml", "requirements": "关注 CCF 报名通知，按对应报名渠道核实资格。"}, {"name": "ICPC亚洲区域赛·武汉站", "category": "Ⅰ类", "times": ["10月左右（武汉站参考）", "10–11月 武汉区域赛"], "months": [[10], [10, 11]], "school": "待确认", "url": "https://icpc.pku.edu.cn/docs/2026-09/bb7392b3bfde45dda21e1975945e63bf.pdf", "requirements": "联系学校校队教练，由学校组织注册。"}, {"name": "全国大学生智能汽车竞赛·室外赛", "category": "Ⅰ类", "times": ["10月 关注校选（高校案例）", "11月 省赛或区域赛，12月 全国总决赛"], "months": [[10], [11, 12]], "school": "待确认", "url": "https://www.smartcar.zone/contents/1152/1169.html", "requirements": "按赛事官网通知报名。"}, {"name": "中国高校智能机器人创意大赛·软件系统安全赛", "category": "Ⅰ类", "times": ["12月 报名启动", "区域赛约次年3–4月，国赛约次年5月"], "months": [[12], [15, 16, 17]], "school": "待确认", "url": "https://www.cs.sjtu.edu.cn/xsgz-tzgg-txgz/1201.html", "requirements": "按赛事官网通知报名。"}, {"name": "全国大学生信息安全竞赛·创新实践能力赛", "category": "Ⅰ类", "times": ["12月左右（联合报名）", "12月 联合初赛"], "months": [[12], [12]], "school": "待确认", "url": "https://www.itsec.gov.cn/zxxw/202611/P020261112573932218482.pdf", "requirements": "在联合赛平台组队，联系本校联络教师审核。"}, {"name": "“长城杯”网数智安全大赛·防护赛", "category": "Ⅰ类", "times": ["12月左右（联合报名）", "12月 联合初赛"], "months": [[12], [12]], "school": "待确认", "url": "https://www.itsec.gov.cn/zxxw/202611/P020261112573932218482.pdf", "requirements": "在联合赛平台组队，联系本校联络教师审核。"}, {"name": "中国高校计算机大赛·大数据挑战赛", "category": "Ⅱ类", "times": ["3–7月 报名组队", "3–8月 线上赛，8月 决赛答辩"], "months": [[3, 4, 5, 6, 7], [3, 4, 5, 6, 7, 8]], "school": "待确认", "url": "https://sci.upc.edu.cn/2026/0323/c22611a490678/page.htm", "requirements": "按赛事官网通知报名。"}, {"name": "睿抗机器人开发者大赛（RAICOM）", "category": "Ⅱ类", "times": ["4–5月 新疆赛区报名及交件", "6月 新疆区赛"], "months": [[4, 5], [6]], "school": "待确认", "url": "https://cy.xju.edu.cn/Web/Home/Detail?cJbC0iRfHduHF2MrWR7FQI2Ed0zVjoJflSIjinGhgVY=.shtml", "requirements": "按赛事官网通知报名。"}, {"name": "高教社杯全国大学生数学建模竞赛", "category": "Ⅱ类", "times": ["新大校选约4月", "新大校选约4–5月，全国赛约9月"], "months": [[4], [4, 5, 9]], "school": "有", "url": "https://cy.xju.edu.cn/Web/Home/Detail?cJbC0iRfHduHF2MrWR7FQLRLLabYAu27LTORjbL6M7k=.shtml", "requirements": "队长在赛氪报名参加新疆大学校选，晋级后由学校统一报送。"}, {"name": "中国机器人大赛暨RoboCup机器人世界杯中国赛", "category": "Ⅱ类", "times": ["6–7月 新大校选报名", "8月 新大材料审核，9月 新疆区域赛"], "months": [[6, 7], [8, 9]], "school": "有", "url": "https://cy.xju.edu.cn/Web/Home/Detail?cJbC0iRfHduHF2MrWR7FQN8rL_n4h2GGat8Jj7S0Sl8=.shtml", "requirements": "在官网登记，并按新大通知提交校赛报名表。"}, {"name": "中国大学生程序设计竞赛（CCPC）女生专场", "category": "Ⅱ类", "times": ["9月 报名（承办校案例）", "10–11月 全国女生专场"], "months": [[9], [10, 11]], "school": "待确认", "url": "https://www.cuit.edu.cn/info/1006/17040.htm", "requirements": "按赛事官网通知报名。"}, {"name": "CCF算法能力大赛（CACC）", "category": "Ⅱ类", "times": ["9–11月 报名", "区域赛约12月，决赛约次年4月"], "months": [[9, 10, 11], [12, 16]], "school": "待确认", "url": "https://www.ccf.org.cn/Media_list/cacc/2026-09-28/935857.shtml", "requirements": "按赛事官网通知报名。"}, {"name": "全国密码技术竞赛", "category": "Ⅱ类", "times": ["9月左右（学校统一报送）", "10月 复赛作品提交，11月 全国决赛"], "months": [[9], [10, 11]], "school": "待确认", "url": "https://www.chinacodes.com.cn/news/findNewsByTitle.do?id=254", "requirements": "联系本校领队教师，由领队统一注册并提交盖章报名表。"}, {"name": "中国工业互联网安全大赛", "category": "Ⅱ类", "times": ["待确认", "待确认"], "months": [[-1], [-1]], "school": "待确认", "url": "", "requirements": "关注新疆赛区或新疆大学通知。"}, {"name": "网鼎杯网络安全大赛", "category": "Ⅱ类", "times": ["约10月（往届参考）", "约11月（往届参考）"], "months": [[10], [11]], "school": "待确认", "url": "", "requirements": "待确认"}, {"name": "中国大学生程序设计竞赛（CCPC）", "category": "Ⅱ类", "times": ["按赛站通知", "网络赛约9月，分站赛约10–12月，决赛约次年3–6月"], "months": [[-1], [9, 10, 11, 12, 15, 16, 17, 18]], "school": "待确认", "url": "https://www.sigup.ccpc.io/rules", "requirements": "联系校队教练，按站点邀请函登记。"}, {"name": "中国高校计算机大赛·团体程序设计天梯赛", "category": "Ⅱ类", "times": ["依学校安排", "4月 模拟赛，4月 正式赛"], "months": [[-1], [4]], "school": "待确认", "url": "https://ccst.jlu.edu.cn/info/1056/20842.htm", "requirements": "按赛事官网通知报名。"}, {"name": "中国高校计算机大赛·网络技术挑战赛", "category": "Ⅲ类", "times": ["3–4月 报名", "4月 资格赛，6月 选拔赛，8月 挑战赛"], "months": [[3, 4], [4, 6, 8]], "school": "待确认", "url": "https://www.cuit.edu.cn/info/1006/16180.htm", "requirements": "按赛事官网通知报名。"}, {"name": "大学生新一代信息通信科技大赛（原“大唐杯”）", "category": "Ⅲ类", "times": ["3月左右（截止参考）", "7月 全国总决赛"], "months": [[3], [7]], "school": "待确认", "url": "https://dtcup.dtxiaotangren.com/", "requirements": "按赛事官网通知报名。"}, {"name": "中国机器人与人工智能大赛", "category": "Ⅲ类", "times": ["3月 报名启动", "6月 省赛参考，7月 全国赛"], "months": [[3], [6, 7]], "school": "待确认", "url": "https://craic.aicomp.cn/wp-content/uploads/2026/03/%E3%80%90%E5%9B%BD%E8%B5%9B%E7%BB%84%E5%A7%94%E4%BC%9A%E3%80%91%E5%85%B3%E4%BA%8E%E4%B8%BE%E5%8A%9E%E7%AC%AC%E4%BA%8C%E5%8D%81%E5%85%AB%E5%B1%8A%E4%B8%AD%E5%9B%BD%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%8F%8A%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD%E5%A4%A7%E8%B5%9B%E7%9A%84%E9%A2%84%E9%80%9A%E7%9F%A520260131.pdf", "requirements": "按赛事官网通知报名。"}, {"name": "中国软件杯大学生软件设计大赛", "category": "Ⅲ类", "times": ["6月 报名及提交作品截止参考", "7月 初评及作品完善，8月 全国总决赛"], "months": [[6], [7, 8]], "school": "待确认", "url": "https://jwc.tiangong.edu.cn/2026/0403/c1328a113836/page.htm", "requirements": "按赛事官网通知报名。"}, {"name": "中国高校计算机大赛·移动应用创新赛", "category": "Ⅲ类", "times": ["6–7月 初赛作品提交截止参考（依赛项）", "待确认"], "months": [[6, 7], [-1]], "school": "待确认", "url": "https://xk.qust.edu.cn/info/1047/5998.htm", "requirements": "按赛事官网通知报名。"}, {"name": "中国高校计算机大赛·人工智能创意赛", "category": "Ⅲ类", "times": ["7月 初赛报名和作品提交截止参考", "11月 全国总决赛"], "months": [[7], [11]], "school": "待确认", "url": "https://developer.huawei.com/home/C4-AI", "requirements": "按赛事官网通知报名。"}, {"name": "百度之星程序设计大赛", "category": "Ⅲ类", "times": ["8–9月左右（按场次）", "8–9月 线上初赛，10月 线上决赛"], "months": [[8, 9], [8, 9, 10]], "school": "待确认", "url": "https://star.baidu.com/#/program-design-match2026?tab=1", "requirements": "按赛事官网通知报名。"}, {"name": "全国大学生软件创新大赛", "category": "Ⅲ类", "times": ["10月–次年1月 报名和初赛交件", "区域赛约次年1–4月，复赛约次年4月，国赛约次年5月"], "months": [[10, 11, 12, 13], [13, 14, 15, 16, 17]], "school": "待确认", "url": "https://staticfile.eduplus.net/athena/richText/9ed9abcb41cc4cbda5351373a43fa9d1.pdf", "requirements": "按赛事官网通知报名。"}, {"name": "信息安全与对抗技术竞赛（ISCC）·博弈对抗赛", "category": "Ⅲ类", "times": ["11月左右（邀请队伍提交材料）", "11月 博弈对抗赛"], "months": [[11], [11]], "school": "待确认", "url": "https://www.isclab.org.cn/2026/11/11/2026%E5%B9%B4%E7%AC%AC23%E5%B1%8A%E4%BF%A1%E6%81%AF%E5%AE%89%E5%85%A8%E4%B8%8E%E5%AF%B9%E6%8A%97%E6%8A%80%E6%9C%AF%E7%AB%9E%E8%B5%9B%E9%80%9A%E7%9F%A5-%E5%8D%9A%E5%BC%88%E5%AF%B9%E6%8A%97/", "requirements": "受邀队伍按通知提交院校盖章材料并确认参赛。"}, {"name": "中国大学生计算机设计大赛·其他方向", "category": "Ⅳ类", "times": ["4月 新大校赛报名及交件，5月 省赛上推截止参考", "7–8月 全国分赛区决赛"], "months": [[4, 5], [7, 8]], "school": "有", "url": "https://jsjds.blcu.edu.cn/info/1041/2274.htm", "requirements": "本科生按新疆大学校赛通知组队并提交作品。"}, {"name": "全国大学生智能技术应用大赛", "category": "Ⅳ类", "times": ["7–8月 新疆赛区报名", "10月 全国总决赛"], "months": [[7, 8], [10]], "school": "待确认", "url": "https://cy.xju.edu.cn/Web/Home/Detail?cJbC0iRfHduHF2MrWR7FQGyjuPNTSTdYcXFgku53gOw=.shtml", "requirements": "按新疆大学发布的新疆赛区通知提交报名和作品。"}, {"name": "全国仿真创新应用大赛·多智能体协同控制方向", "category": "Ⅳ类", "times": ["9–10月 报名", "10月 初赛，11月 省赛区决赛及全国总决赛"], "months": [[9, 10], [10, 11]], "school": "待确认", "url": "https://www.siacsign.com/h-col-192.html", "requirements": "按赛事官网通知报名。"}, {"name": "蓝桥杯·软件、电子、人工智能、鸿蒙应用", "category": "Ⅳ类", "times": ["10–12月 报名", "省赛或选拔赛约次年4月，国赛约次年6月"], "months": [[10, 11, 12], [16, 18]], "school": "待确认", "url": "https://x-static.lanqiao.cn/upload/202610/courseimg/bba5ad62-84ee-40be-bb68-362924f64470.pdf", "requirements": "按赛事官网通知报名。"}, {"name": "蓝桥杯·视觉艺术设计、数字科技创新", "category": "Ⅳ类", "times": ["10月–次年4月 报名和作品提交", "待确认"], "months": [[10, 11, 12, 13, 14, 15, 16], [-1]], "school": "待确认", "url": "https://x-static.lanqiao.cn/upload/202610/courseimg/bba5ad62-84ee-40be-bb68-362924f64470.pdf", "requirements": "按赛事官网通知报名。"}, {"name": "全国高校网络安全管理运维赛", "category": "Ⅳ类", "times": ["10–11月 报名", "11月 培训和线上考核"], "months": [[10, 11], [11]], "school": "待确认", "url": "", "requirements": "待确认"}, {"name": "全国大学生网络安全精英赛（“复兴杯”全国大学生智能安全精英赛）", "category": "Ⅳ类", "times": ["10月 报名启动", "初赛约次年3月，复赛约次年4月，国赛约次年5月"], "months": [[10], [15, 16, 17]], "school": "待确认", "url": "https://www.nisp.org.cn/NewsDetail/9133476.html", "requirements": "按赛事官网通知报名。"}, {"name": "全国高校区块链大赛", "category": "Ⅳ类", "times": ["待确认", "待确认"], "months": [[-1], [-1]], "school": "待确认", "url": "", "requirements": "待确认"}, {"name": "新疆高校大学生信息安全大赛", "category": "Ⅳ类", "times": ["待确认", "待确认"], "months": [[-1], [-1]], "school": "待确认", "url": "", "requirements": "待确认"}, {"name": "“天山固网”网络安全技能竞赛", "category": "Ⅳ类", "times": ["待确认", "11月 自治区总决赛"], "months": [[-1], [11]], "school": "待确认", "url": "https://jyt.xinjiang.gov.cn/edu/jiaoyudt/202611/5c32a3ce88ab46eeb41a2c30788d6740.shtml", "requirements": "待确认"}, {"name": "全国大学生金相技能大赛", "category": "补充赛事（认定待核）", "times": ["3月左右（高校报名，学生以校通知为准）", "4月 创新应用赛道复赛，5月 创新应用赛道决赛，6月 实验技能赛道分区复赛，7月 实验技能赛道全国决赛"], "months": [[3], [4, 5, 6, 7]], "school": "有", "url": "https://www.jxds.tech/dangjie-shiyan-zhinan", "requirements": "学生关注材料学院预赛，学校联系人统一报名。"}, {"name": "全球校园人工智能算法精英大赛（AIC）", "category": "补充赛事（认定待核）", "times": ["4–10月左右（依新疆赛区与赛题）", "10月 校赛、省赛，11–12月 全国总决赛（依赛题）"], "months": [[4, 5, 6, 7, 8, 9, 10], [10, 11, 12]], "school": "待确认", "url": "https://www.aicomp.cn/notice/notice-2/notice-210/5238.html", "requirements": "通过 AIC 官网组队，按新疆赛区通知办理选拔。"}, {"name": "全国大学生节能减排社会实践与科技竞赛", "category": "补充赛事（认定待核）", "times": ["4月 新大校选报名截止参考", "5月 晋级队提交国赛作品，7–8月 全国总决赛"], "months": [[4], [5, 7, 8]], "school": "有", "url": "https://cy.xju.edu.cn/Web/Home/Detail?cJbC0iRfHduHF2MrWR7FQOToYnv-WYUgYgQF_aAyvtg=.shtml", "requirements": "按新大建筑工程学院通知组队并提交材料。"}, {"name": "“高教杯”全国大学生先进成图技术与产品信息建模创新大赛", "category": "补充赛事（认定待核）", "times": ["4月 省赛报名，6月 国赛报名", "5月 省赛，7–8月 全国总决赛"], "months": [[4, 6], [5, 7, 8]], "school": "待确认", "url": "https://zhxy.nwsuaf.edu.cn/docs/2026-03/771f859d3f8d43e18ae9d8c155891444.pdf", "requirements": "按赛事官网通知报名。"}, {"name": "全国大学生统计建模大赛", "category": "补充赛事（认定待核）", "times": ["5–6月（入围省赛队登记、交件）", "省赛评审结果约6月，国赛结果约8月"], "months": [[5, 6], [6, 8]], "school": "有", "url": "https://cxcyxy.ntu.edu.cn/_upload/article/files/a8/d9/3d3c581042f5ab1a36794cac860c/9b42dbdd-eb89-4874-993a-7b2f00329ea5.pdf", "requirements": "先参加校内推荐，入围省赛后登记并提交材料。"}, {"name": "全国大学生物理实验竞赛（创新）", "category": "补充赛事（认定待核）", "times": ["约5月预报名，9月国赛报名", "约8月新疆赛区赛，11月国赛"], "months": [[5, 9], [8, 11]], "school": "有", "url": "https://wlsycx.moocollege.com/", "requirements": "向学校提交作品并参加推荐选拔。"}, {"name": "全国大学生数学竞赛（CMC）", "category": "补充赛事（认定待核）", "times": ["9–10月左右", "初赛约11月，决赛约次年4月"], "months": [[9, 10], [11, 16]], "school": "待确认", "url": "https://old2026.cms.org.cn/upload/file/20260702/1782964399222501.pdf", "requirements": "按新疆赛区及新疆大学通知报名。"}, {"name": "“正大杯”全国大学生市场调查与分析大赛", "category": "补充赛事（认定待核）", "times": ["10月左右（截止参考）", "知识赛约11月，本科校赛约次年3月，省赛约次年4月，国赛约次年5月"], "months": [[10], [11, 15, 16, 17]], "school": "有", "url": "https://www.czu.cn/2026/1008/c6a178011/page.htm", "requirements": "向学校获取院校代码。本科生先参加知识赛，通过后组队参加实践赛。"}, {"name": "全国大学生职业规划大赛", "category": "补充赛事（认定待核）", "times": ["10月–次年1月（各校截止时间不同）", "新大校赛约11月，国赛约次年4月"], "months": [[10, 11, 12, 13], [11, 16]], "school": "有", "url": "https://job.xju.edu.cn/Web/Home/Detail?RmETdAP6Lmsx08Q8_U-FZy5HTaUooOOwXQlgeuhV3P8=.shtml", "requirements": "登录全国职业规划大赛平台，报名后参加学院初赛。"}, {"name": "全国大学生电子商务“创新、创意及创业”挑战赛（三创赛）", "category": "补充赛事（认定待核）", "times": ["11月–次年1月左右（校内截止看学校通知）", "校赛约次年3–4月，省赛约次年4–6月，国赛约次年7–8月"], "months": [[11, 12, 13], [15, 16, 17, 18, 19, 20]], "school": "有", "url": "https://jwb.bnuzh.edu.cn/docs/2026-11/f65cf0253f3548fca473003959b6f3dd.pdf", "requirements": "队长在三创赛官网建队并提交本校审核。"}, {"name": "全国大学生英语竞赛（NECCS，大英赛）", "category": "补充赛事（认定待核）", "times": ["12月–次年3月 高校组织报名", "初赛约次年4月，赛区决赛约次年5月"], "months": [[12, 13, 14, 15], [16, 17]], "school": "待确认", "url": "https://jwc.dufe.edu.cn/file/d194d0d3-176f-11f1-8b6b-005056a49984/2026%E5%B9%B4%E5%85%A8%E5%9B%BD%E5%A4%A7%E5%AD%A6%E7%94%9F%E8%8B%B1%E8%AF%AD%E7%AB%9E%E8%B5%9B%E9%80%9A%E7%9F%A5.pdf", "requirements": "在赛氪选择赛区和学校，按校内通知报名。"}, {"name": "“外研社·国才杯”“理解当代中国”全国大学生外语能力大赛", "category": "补充赛事（认定待核）", "times": ["待确认", "10–11月 省赛，11–12月 国赛（依赛项）"], "months": [[-1], [10, 11, 12]], "school": "待确认", "url": "https://heep.fltrp.com/contents/583655703445639168?type=1", "requirements": "按所在学院的选拔通知办理。"}, {"name": "全国大学英语四、六级考试（CET）", "category": "英语水平考试", "times": ["3月、9月左右（以新大考点为准）", "上半年 5月口试、6月笔试；下半年 11月口试、12月笔试"], "months": [[3, 9], [5, 6, 11, 12]], "school": "无", "url": "https://cet.neea.edu.cn/xhtml1/folder/16033/247-1.htm", "requirements": "在中国教育考试网报名。报六级须满足学校报考条件，且四级成绩达到425分。"}]</script>
+<script>
+const records = JSON.parse(document.querySelector('#source').textContent);
+const search = document.querySelector('#search');
+const category = document.querySelector('#category');
+const timeline = document.querySelector('#timeline');
+const monthPicker = document.querySelector('#months');
+const count = document.querySelector('#count');
+const modes = Array.from(document.querySelectorAll('[data-mode]'));
+const monthValues = Array.from({length:24}, (_, index) => index + 1);
+let mode = 0;
+let month = 0;
+
+function element(tag, text, className) {
+  const node = document.createElement(tag);
+  if (text) node.textContent = text;
+  if (className) node.className = className;
+  return node;
+}
+
+function monthLabel(value) {
+  if (value === -1) return '月份未明确';
+  return value > 12 ? '次年' + (value - 12) + '月' : value + '月';
+}
+
+for (const name of new Set(records.map(record => record.category))) {
+  category.add(new Option(name, name));
+}
+
+for (const [value, label] of [[0, '全部月份'], ...monthValues.slice(0, 12).map(value => [value, monthLabel(value)]), [25, '次年'], [-1, '月份未明确']]) {
+  const button = element('button', label);
+  button.dataset.month = value;
+  button.addEventListener('click', () => {
+    month = value;
+    render();
+  });
+  monthPicker.append(button);
+}
+
+for (const button of modes) {
+  button.addEventListener('click', () => {
+    mode = Number(button.dataset.mode);
+    render();
+  });
+}
+search.addEventListener('input', render);
+category.addEventListener('change', render);
+
+function card(record) {
+  const article = element('article');
+  article.append(element('span', record.category, 'tag'), element('h3', record.name),
+    element('p', record.times[mode] || '待确认', 'timing'));
+  const details = element('details');
+  details.append(element('summary', '赛事详情'));
+  const fields = element('dl');
+  for (const [label, value] of [
+    [mode === 0 ? '比赛参考时间' : '报名参考时间', record.times[1 - mode]],
+    ['是否有校赛', record.school],
+    ['报名要求', record.requirements]
+  ]) {
+    fields.append(element('dt', label), element('dd', value || '待确认'));
+  }
+  details.append(fields);
+  if (record.url) {
+    const link = element('a', '查看原表通知 ↗');
+    link.href = record.url;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    details.append(link);
+  } else {
+    details.append(element('span', '原表暂无通知链接'));
+  }
+  article.append(details);
+  return article;
+}
+
+function render() {
+  modes.forEach(button => button.setAttribute('aria-pressed', Number(button.dataset.mode) === mode));
+  Array.from(monthPicker.children).forEach(button => button.setAttribute('aria-pressed', Number(button.dataset.month) === month));
+  const query = search.value.trim().toLowerCase();
+  const matches = records.filter(record => (!category.value || record.category === category.value) && record.name.toLowerCase().includes(query));
+  const visibleMonths = month === 0 ? [...monthValues, -1] : month === 25 ? monthValues.slice(12) : [month];
+  let visibleCount = 0;
+  const fragment = document.createDocumentFragment();
+  for (const value of visibleMonths) {
+    const entries = matches.filter(record => record.months[mode][0] === value);
+    if (!entries.length) continue;
+    const section = element('section', '', 'month');
+    const heading = element('h2', monthLabel(value));
+    heading.append(element('small', entries.length + ' 条记录'));
+    const cards = element('div', '', 'cards');
+    visibleCount += entries.length;
+    for (const record of entries) {
+      cards.append(card(record));
+    }
+    section.append(heading, cards);
+    fragment.append(section);
+  }
+  if (!visibleCount) fragment.append(element('p', '没有符合当前筛选条件的记录。', 'empty'));
+  timeline.replaceChildren(fragment);
+  count.textContent = '显示 ' + visibleCount + ' / ' + records.length + ' 条记录';
+}
+render();
+</script>
+</body>
+</html>
